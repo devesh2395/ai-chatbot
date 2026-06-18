@@ -25,6 +25,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
+        "https://ai-chatbot-chi-plum-10.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -77,14 +78,12 @@ def chat(request: ChatRequest):
 
     try:
 
-        # Prevent excessively large requests
         if len(request.messages) > 50:
             raise HTTPException(
                 status_code=400,
                 detail="Conversation too long. Please start a new chat."
             )
 
-        # System Prompt
         messages = [
             {
                 "role": "system",
@@ -100,7 +99,6 @@ If you are uncertain, say so rather than inventing information.
             }
         ]
 
-        # Keep only recent conversation context
         for msg in request.messages[-10:]:
             messages.append(
                 {
